@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+    <head>
+        <title>Rock Paper Scissors</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <!-- فيديو الخلفية -->
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="aurora.mp4" type="video/mp4">
+        </video>
+        <!--المنيو -->
+        <button class="menu-btn" onclick="toggleModal('side-menu', true)"> ☰ </button>
+        <div class="menu-overlay"
+            id="menu-overlay"
+            onclick="toggleModal('side-menu', false)">
+        </div>
+        <div class="side-menu" id="side-menu">
+
+            <button class="close-menu-btn" onclick="toggleModal('side-menu', false)"> × </button>
+            <h2 class="menu-title">MENU</h2>
+            <button class="menu-item" onclick="toggleModal('history-modal', true)"> Game History </button>
+            <button class="menu-item" onclick="toggleModal('rules-modal', true)"> How to Play </button>
+
+        </div>
+
+        <div class="main-layout">
+
+            <div class="game-card">
+
+                <h1>ROCK PAPER SCISSORS</h1>
+                <div class="stats-bar">
+                    <div class="stat-box-unit">
+                        <span class="player-label">YOU</span>
+                        <div id="lives-container">
+                            ❤️❤️❤️❤️❤️
+                        </div>
+                    </div>
+
+                    <div class="high-score"> High Score:
+                        <span id="high-score">0</span>
+                        <span id="mute-btn" onclick="toggleSound()"> 🔊 </span>
+                    </div>
+
+                    <div class="stat-box-unit cpu-hidden" id="cpu-stats-box">
+                        <span class="player-label">CPU</span>
+                        <div id="cpu-lives-container">
+                            ❤️❤️❤️
+                        </div>
+
+                    </div>
+
+                </div>
+                <!-- السكور -->
+                <div class="score" id="score-container">
+                    Score <span id="current-score">0</span>
+                </div>
+                <!--البادج-->
+                <div id="badge-display"></div>
+                
+                <div class="battle-area">
+
+                    <div class="player-box">
+                        <div class="hand-emoji" id="player-hand">  ✊🏻  </div>
+                        <div class="label">YOU</div>
+                    </div>
+
+                    <div class="player-box">
+                        <div class="hand-emoji" id="cpu-hand"> ✊🏻 </div>
+                        <div class="label">CPU</div>
+                    </div>
+
+                </div>
+
+                <!-- النتيجة -->
+                <div class="status-text" id="status-msg"> Choose your weapon! </div>
+                <!-- الاختيارات-->
+                <div class="controls">
+                    <button class="weapon-btn" id="btn-rock" onclick="play('rock')"> ✊🏻 </button>
+                    <button class="weapon-btn" id="btn-paper" onclick="play('paper')"> ✋🏻 </button>
+                    <button class="weapon-btn" id="btn-scissors" onclick="play('scissors')"> ✌🏻 </button>
+                </div>
+
+                <button class="reset-btn"  onclick="resetGame()">  Reset Game </button>
+
+            </div>
+
+            <!-- الجزء الي فيه اختيار المود و البادجات -->
+            <div class="side-panel-container">
+
+                <div class="modes-switcher">
+                    <button id="mode-default"  class="mode-btn active"  onclick="switchMode('default')"> Default </button>
+                    <button id="mode-survival" class="mode-btn" onclick="switchMode('survival')"> Survival </button>
+                </div>
+
+                <div class="badges-box">
+                    <h3 class="badges-title">  BADGES </h3>
+                <div class="badges-style"> 
+                    <p>5 wins → Beginner Fighter ⚔️</p>
+                    <p>10 wins → Elite Player 🛡️</p>
+                    <p>20 wins → Legendary Master 🔥</p></div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="modal" id="history-modal">
+            <div class="modal-content">
+                <h2 class="modal-title"> Game History </h2>
+            <div class="his-content">
+                <p> The game of Rock–Paper–Scissors is one of the simplest and most popular games in the world, yet it has a very long history 👇</p>
+                <p> Origin : The game originated in China over 2,000 years ago, where it was known as “Shoushiling.” </p>
+                <p> Evolution : It later spread to Japan, where it evolved into “Janken”. </p>
+                <p> Global Spread : By the 19th century, it spread worldwide. </p>
+                <ul>
+                    <li>who goes first</li>
+                    <li>Settling simple disputes</li>
+                </ul>
+                <p> Core Idea : </p>
+                <ul>
+                    <li>✊ Rock beats ✌️ Scissors</li>
+                    <li>✋ Paper beats ✊ Rock</li>
+                    <li>✌️ Scissors beats ✋ Paper</li>
+                </ul>
+                <p> Non-transitive game: No option is strongest forever. </p>
+                <p> Why Is It Special? </p>
+                <ul>
+                    <li>Very fast and easy</li>
+                    <li>Luck + prediction</li>
+                    <li>Easy for all ages</li>
+                </ul>
+                </div>
+                <button class="btn-play" onclick="toggleModal('history-modal', false)"> Close </button>
+            </div>
+        </div>
+
+        <div class="modal" id="rules-modal">
+            <div class="modal-content">
+                <h2 class="modal-title"> Game Rules </h2>
+                <img src="rules.png" alt="Rules Diagram" class="rules-img">
+                <br>
+                <button class="btn-play" onclick="toggleModal('rules-modal', false)"> Close </button>
+            </div>
+        </div>
+
+        <div class="modal" id="game-over-modal">
+            <div class="modal-content">
+                <h2 class="game-over-title"> Game Over </h2>
+                <p> Final Score:     <span id="final-score">0</span> </p>
+                <button class="btn-play" onclick="resetGame()"> Play Again </button>
+            </div>
+        </div>
+
+        <audio id="sound-click" src="sounds\click.mp3"></audio>
+        <audio id="sound-win" src="sounds\win.mp3"></audio>
+        <audio id="sound-lose" src="sounds\lose.mp3"></audio>
+        <audio id="sound-draw" src="sounds\draw.mp3"></audio>
+
+        <script src="script.js"></script>
+
+    </body>
+</html>
